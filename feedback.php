@@ -56,19 +56,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p style="color: red;"><?= escape($error) ?></p>
     <?php endforeach; ?>
 
-    <form method="post" novalidate>
+    <form method="post">
         <input type="hidden" name="token" value="<?= escape(csrfToken()) ?>">
         <p>
             Nama:
-            <input type="text" name="name" maxlength="50" value="<?= escape($name) ?>">
+            <input type="text" name="name" value="<?= escape($name) ?>">
         </p>
         <p>
             E-mel:
-            <input type="email" name="email" value="<?= escape($email) ?>">
+            <input type="text" name="email" value="<?= escape($email) ?>">
         </p>
         <p>
             Penilaian (1-5):
-            <input type="number" name="rating" min="1" max="5" value="<?= $rating !== false && $rating !== null ? escape((string) $rating) : '' ?>">
+            <input type="text" name="rating" value="<?= $rating !== false && $rating !== null ? escape((string) $rating) : '' ?>">
         </p>
         <p>
             Berapakah <?= escape(newCaptcha()) ?>?
